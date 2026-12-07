@@ -306,29 +306,30 @@ export const BREAKS_PJ_AGRO: TaxBreak[] = [
   },
   {
     slug: "jcp-lucro-real",
-    name: "Juros sobre Capital Próprio (JCP) dedutível no Lucro Real",
+    name: "Juros sobre Capital Próprio (JCP) dedutível no Lucro Real (IRRF 17,5% pela LC 224/2025)",
     short_name: "JCP (Juros sobre Capital Próprio)",
     summary:
-      "Empresas no Lucro Real podem remunerar sócios via JCP (limitado à TJLP sobre o patrimônio líquido), deduzindo a despesa do IRPJ/CSLL (34%) mediante IRRF de 15% na pessoa física — gerando arbitragem líquida de até 19 p.p.",
+      "Empresas no Lucro Real podem remunerar sócios via JCP (limitado à TJLP sobre o patrimônio líquido), deduzindo a despesa do IRPJ/CSLL (34%) mediante IRRF de 17,5% na fonte (alíquota atualizada em 1º/01/2026 pela LC 224/2025) — gerando arbitragem líquida de 16,5 p.p.",
     answer:
-      "Em 2026: economiza até 19% líquidos sobre o valor distribuído como JCP (ex.: R$ 190.000 em R$ 1 milhão de JCP), deliberado até 31 de dezembro.",
+      "Em 2026: economiza até 16,5% líquidos sobre o valor distribuído como JCP (ex.: R$ 165.000 em R$ 1 milhão de JCP, já com o IRRF de 17,5% da LC 224/2025), deliberado até 31 de dezembro.",
     topic: "empresas-e-lucro",
     kind: "deducao",
     done_by: "contador",
-    up_to: 190000,
-    worked_on: "diferença de 34% (IRPJ+CSLL) menos 15% (IRRF) sobre R$ 1 milhão de JCP",
-    rate: 0.19,
-    worth: "Economia líquida de até 19% do JCP",
+    up_to: 165000,
+    worked_on: "diferença de 34% (IRPJ+CSLL) menos 17,5% (IRRF LC 224/2025) sobre R$ 1 milhão de JCP",
+    rate: 0.165,
+    worth: "Economia líquida de 16,5% do JCP (2026)",
     deadline: "2026-12-31",
     deadline_words: "Deliberar e contabilizar até 31 dez",
     deadline_bucket: "31-dez",
     status: "open",
     for: ["socio-empresa", "alta-renda"],
     who: "Empresas no Lucro Real com patrimônio líquido positivo e lucro líquido ou reservas de lucros suficientes.",
-    law: "Lei nº 9.249/1995, art. 9º; Lei nº 14.789/2023",
+    law: "Lei nº 9.249/1995, art. 9º; Lei nº 14.789/2023; LC nº 224/2025, art. 8º",
     law_url: "https://www.planalto.gov.br/ccivil_03/leis/l9249.htm",
-    source: "https://www.gov.br/receitafederal/pt-br",
-    source_label: "Lei 9.249/1995 / Lei 14.789/2023",
+    source: "https://github.com/ctresb/leis/blob/main/federal/leis-complementares/2025/lcp-224-2025-12-26.md",
+    source_label: "LC 224/2025, art. 8º / Lei 9.249/1995",
+    new_in_2025_law: true,
     steps: [
       {
         step: "Calcular o teto de JCP com base na TJLP e nas contas permitidas do PL",
@@ -341,9 +342,9 @@ export const BREAKS_PJ_AGRO: TaxBreak[] = [
           "A dedução no LALUR/LACS exige deliberação societária e registro contábil dentro do exercício fiscal.",
       },
       {
-        step: "Recolher o IRRF de 15% na data do pagamento ou crédito",
+        step: "Recolher o IRRF de 17,5% na data do pagamento ou crédito (LC 224/2025)",
         detail:
-          "Para pessoa física, a tributação é definitiva na fonte (e mesmo com a nova tributação de dividendos acima de R$ 50k/mês, a arbitragem PJ de 34% vs 15% continua extremamente favorável).",
+          "O art. 8º da LC nº 224/2025 elevou o IRRF sobre JCP de 15% para 17,5% a partir de 1º/01/2026 — ainda assim, a economia líquida de 16,5 p.p. (34% − 17,5%) continua muito superior à distribuição pura de dividendos.",
       },
     ],
     need: [
@@ -353,9 +354,9 @@ export const BREAKS_PJ_AGRO: TaxBreak[] = [
     ],
     watch_out_for: [
       "O JCP não pode ser usado por empresas do Simples Nacional ou Lucro Presumido.",
-      "Observe se há alterações de alíquota de IRRF em projetos legislativos vigentes antes de cada fechamento anual.",
+      "Não use a alíquota antiga de 15%: desde 1º de janeiro de 2026, o DARF de IRRF sobre JCP deve ser recolhido a 17,5% (LC 224/2025, art. 8º).",
     ],
-    related: ["dividendos-isentos-50k", "lei-do-bem-pd", "pat-empresas-lucro-real"],
+    related: ["dividendos-isentos-50k", "excecoes-blindadas-lc224-2025", "lei-do-bem-pd", "pat-empresas-lucro-real"],
   },
   {
     slug: "pat-empresas-lucro-real",
@@ -724,8 +725,8 @@ export const BREAKS_PJ_AGRO: TaxBreak[] = [
     who: "Brasileiros residentes fiscais que recebem dividendos de stocks/REITs nos EUA, juros ou rendimentos de trabalho em países com acordo ou reciprocidade.",
     law: "Lei nº 14.754/2023, art. 4º; Ato Declaratório SRF nº 28/2000 (EUA)",
     law_url: "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14754.htm",
-    source: "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/acordos-internacionais",
-    source_label: "Receita Federal — Acordos Internacionais",
+    source: "https://github.com/ctresb/leis/tree/main/tratados/bitributacao",
+    source_label: "51 Acordos de Bitributação em Markdown (ctresb/leis)",
     steps: [
       {
         step: "Reunir o relatório anual da corretora estrangeira (Form 1042-S)",

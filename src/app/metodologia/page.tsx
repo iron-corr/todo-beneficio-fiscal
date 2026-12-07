@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { OPEN_BREAKS, STATES } from "@/data";
+import { CTRESB_LEIS, OPEN_BREAKS, STATES } from "@/data";
 import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -84,6 +84,21 @@ export default function MethodologyPage() {
               regras nacionais do ITCMD (LC 227/2026).
             </li>
             <li>
+              <strong>LC nº 224/2025, LC nº 225/2026, LC nº 228/2026, LC nº 236/2026, LC nº 237/2026 e Lei nº 15.504/2026:</strong>{" "}
+              verificadas diretamente no texto legal em Markdown via{" "}
+              <a
+                href={CTRESB_LEIS.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                style={{ textDecoration: "underline" }}
+              >
+                ctresb/leis ↗
+              </a>{" "}
+              (incluindo JCP a 17,5%, trava de R$ 5M no Lucro Presumido, REDATA para data
+              centers, Código de Defesa do Contribuinte CONFIA/SINTONIA e nova LC 222/2025
+              do Esporte).
+            </li>
+            <li>
               <strong>Acredita Exportação (LC 216/2025) e Teses Pacificadas STF/STJ:</strong>{" "}
               Reintegra 3% para MEI/ME/EPP até 31/12/2026; STF Temas 1348 (ITBI holding
               imobiliária), 1214 (VGBL/PGBL sem ITCMD), 1174 (aposentado no exterior), 962
@@ -129,6 +144,16 @@ export default function MethodologyPage() {
               <li>STF e STJ (Temas de Repercussão Geral)</li>
               <li>Ministério da Fazenda e MCTI</li>
               <li>Secretarias de Fazenda Estaduais (SEFAZ)</li>
+              <li>
+                <a
+                  href={CTRESB_LEIS.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ textDecoration: "underline" }}
+                >
+                  ctresb/leis (323k+ leis em Markdown) ↗
+                </a>
+              </li>
             </ul>
           </div>
         </aside>

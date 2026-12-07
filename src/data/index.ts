@@ -1,10 +1,12 @@
 import { BREAKS_EXTRA } from "./breaks-extra";
 import { BREAKS_INVEST_IMOVEIS } from "./breaks-invest-imoveis";
+import { BREAKS_LEIS_2026 } from "./breaks-leis-2026";
 import { BREAKS_LOOPHOLES_INVEST } from "./breaks-loopholes-invest";
 import { BREAKS_LOOPHOLES_PF } from "./breaks-loopholes-pf";
 import { BREAKS_LOOPHOLES_PJ } from "./breaks-loopholes-pj";
 import { BREAKS_PF } from "./breaks-pf";
 import { BREAKS_PJ_AGRO } from "./breaks-pj-agro";
+import { CTRESB_LEIS, resolveLawMarkdownRefs } from "./leis-links";
 import { STATES, getStateByUf } from "./states";
 import {
   DEADLINE_BUCKETS,
@@ -26,6 +28,7 @@ export const ALL_BREAKS: TaxBreak[] = [
   ...BREAKS_LOOPHOLES_PF,
   ...BREAKS_LOOPHOLES_INVEST,
   ...BREAKS_LOOPHOLES_PJ,
+  ...BREAKS_LEIS_2026,
 ];
 
 export const OPEN_BREAKS: TaxBreak[] = ALL_BREAKS.filter(
@@ -75,6 +78,7 @@ export function getDeadlineMeta(slug: DeadlineBucket) {
 }
 
 export {
+  CTRESB_LEIS,
   DEADLINE_BUCKETS,
   DONE_BY_LABELS,
   DONE_BY_SHORT,
@@ -85,5 +89,6 @@ export {
   TAX_MYTHS,
   TOPICS,
   getStateByUf,
+  resolveLawMarkdownRefs,
 };
 export * from "./types";

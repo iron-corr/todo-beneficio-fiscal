@@ -2,9 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   ALL_BREAKS,
+  CTRESB_LEIS,
   DONE_BY_LABELS,
   KIND_LABELS,
   OPEN_BREAKS,
+  resolveLawMarkdownRefs,
   STATES,
   TAX_MYTHS,
   TOPICS,
@@ -37,6 +39,7 @@ const jsonPayload = {
     ...b,
     url: fullUrl(`/beneficios/${b.slug}/`),
     md_url: fullUrl(`/md/${b.slug}.md`),
+    law_markdown_refs: resolveLawMarkdownRefs(b.law),
   })),
   states: STATES,
   myths: TAX_MYTHS,
@@ -50,6 +53,7 @@ fs.writeFileSync(
 
 // 2. public/md/<slug>.md (individual Markdown twin for each break)
 for (const b of ALL_BREAKS) {
+  const lawMdRefs = resolveLawMarkdownRefs(b.law);
   const lines: string[] = [
     `# ${b.name}`,
     "",
@@ -66,6 +70,13 @@ for (const b of ALL_BREAKS) {
     `- **Status:** ${b.status === "open" ? "Aberto" : "Encerrado"}`,
     `- **Para quem:** ${b.who}`,
     `- **Base legal:** ${b.law} (${b.law_url})`,
+    ...(lawMdRefs.length > 0
+      ? [
+          `- **Texto integral da lei em Markdown (ctresb/leis):** ${lawMdRefs
+            .map((r) => `${r.label} (${r.rawUrl})`)
+            .join(" | ")}`,
+        ]
+      : []),
     `- **Fonte oficial:** ${b.source_label} (${b.source})`,
     `- **Página web:** ${fullUrl(`/beneficios/${b.slug}/`)}`,
   ];
@@ -152,6 +163,8 @@ const llmsTxt = [
   `- Catálogo completo JSON: ${fullUrl("/beneficios.json")}`,
   `- Índice completo Markdown: ${fullUrl("/beneficios.md")}`,
   `- Fichas individuais em Markdown: ${fullUrl("/md/<slug>.md")}`,
+  `- Textos integrais das leis brasileiras em Markdown (ctresb/leis): ${CTRESB_LEIS.repoUrl}`,
+  `- 51 Acordos de Bitributação do Brasil em Markdown: ${CTRESB_LEIS.treatiesUrl}`,
   "",
   "## Principais páginas",
   `- Explorador interativo: ${fullUrl("/")}`,

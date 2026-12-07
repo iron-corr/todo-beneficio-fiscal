@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AgentBand } from "@/components/AgentBand";
-import { OPEN_BREAKS, STATES, TAX_MYTHS } from "@/data";
+import { CTRESB_LEIS, OPEN_BREAKS, STATES, TAX_MYTHS } from "@/data";
 import { fullUrl, SITE, withBasePath } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -106,7 +106,34 @@ export default function AgentPage() {
                   <td>
                     Gêmeo em Markdown de cada ficha técnica (ex.:{" "}
                     <code>/md/pgbl-12-porcento.md</code>,{" "}
-                    <code>/md/simples-fator-r.md</code>).
+                    <code>/md/simples-fator-r.md</code>), já com link raw para o texto
+                    integral da lei no <code>ctresb/leis</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <a
+                      href={CTRESB_LEIS.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ fontFamily: "var(--mono)", textDecoration: "underline" }}
+                    >
+                      github.com/ctresb/leis ↗
+                    </a>
+                  </td>
+                  <td>Legislação em Markdown</td>
+                  <td>
+                    Acervo aberto com 323 mil+ leis brasileiras, atos da RFB, jurisprudência
+                    STF/STJ e os{" "}
+                    <a
+                      href={CTRESB_LEIS.treatiesUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ textDecoration: "underline" }}
+                    >
+                      51 tratados de bitributação ↗
+                    </a>{" "}
+                    citados direto em nosso JSON e fichas.
                   </td>
                 </tr>
               </tbody>

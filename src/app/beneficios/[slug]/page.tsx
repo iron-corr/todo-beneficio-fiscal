@@ -12,6 +12,7 @@ import {
   getTopicMeta,
   KIND_LABELS,
   PERSONAS,
+  resolveLawMarkdownRefs,
 } from "@/data";
 import { SITE } from "@/lib/config";
 import { daysUntil, formatBRL } from "@/lib/format";
@@ -53,6 +54,8 @@ export default async function BenefitDetailPage({
   const relatedItems = item.related
     .map((r) => getBreakBySlug(r))
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+
+  const lawMdRefs = resolveLawMarkdownRefs(item.law);
 
   return (
     <div className="w">
@@ -156,6 +159,24 @@ export default async function BenefitDetailPage({
               <a href={item.law_url} target="_blank" rel="noreferrer">
                 {item.law} ↗
               </a>
+              {lawMdRefs.length > 0 ? (
+                <div style={{ marginTop: 6, fontSize: 12.5, fontWeight: 500, color: "var(--muted)" }}>
+                  Texto em Markdown:{" "}
+                  {lawMdRefs.map((ref, idx) => (
+                    <span key={ref.repoPath}>
+                      <a
+                        href={ref.blobUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        style={{ color: "var(--acc-text)" }}
+                      >
+                        {ref.label} ↗
+                      </a>
+                      {idx < lawMdRefs.length - 1 ? " · " : ""}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </dd>
           </div>
           <div className="fact">
