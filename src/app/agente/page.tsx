@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AgentBand } from "@/components/AgentBand";
-import { OPEN_BREAKS, STATES } from "@/data";
+import { OPEN_BREAKS, STATES, TAX_MYTHS } from "@/data";
 import { fullUrl, SITE, withBasePath } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -74,7 +74,8 @@ export default function AgentPage() {
                   <td>JSON (CC BY 4.0)</td>
                   <td>
                     Dataset completo estruturado: todos os benefícios federais, passos,
-                    leis, valores 2026/2027, 27 UFs e 16 mitos fiscais.
+                    leis, valores 2026/2027, {STATES.length} UFs e {TAX_MYTHS.length} mitos
+                    fiscais.
                   </td>
                 </tr>
                 <tr>

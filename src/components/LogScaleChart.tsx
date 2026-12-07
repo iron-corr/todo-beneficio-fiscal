@@ -13,12 +13,11 @@ interface LogScaleChartProps {
 }
 
 const SVG_W = 1120;
-const SVG_H = 128;
 const PAD_L = 16;
 const PAD_R = 16;
-const AXIS_Y = 98;
-const DOT_SIZE = 9;
-const DOT_GAP = 12;
+const DOT_SIZE = 8;
+const DOT_GAP = 10;
+const BUCKET_PX = 11;
 
 export function LogScaleChart({
   matchingQuantified,
@@ -28,24 +27,35 @@ export function LogScaleChart({
 }: LogScaleChartProps) {
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
-  const dots = useMemo(() => {
+  const { dots, axisY, svgH } = useMemo(() => {
     const sorted = [...matchingQuantified].sort(
       (a, b) => (a.up_to ?? 0) - (b.up_to ?? 0)
     );
     const usableW = SVG_W - PAD_L - PAD_R;
-    // Bucket into columns of 14px width so dots stack cleanly without overlap
     const cols = new Map<number, number>();
+    let maxStack = 1;
 
-    return sorted.map((item) => {
+    const placed = sorted.map((item) => {
       const pct = logScalePercent(item.up_to);
       const rawX = PAD_L + (pct / 100) * usableW;
-      const bucket = Math.round(rawX / 13);
+      const bucket = Math.round(rawX / BUCKET_PX);
       const stackIdx = cols.get(bucket) ?? 0;
       cols.set(bucket, stackIdx + 1);
-      const x = bucket * 13;
-      const y = AXIS_Y - 14 - stackIdx * DOT_GAP;
-      return { item, x, y, rawX };
+      if (stackIdx + 1 > maxStack) maxStack = stackIdx + 1;
+      const x = Math.max(PAD_L + 4, Math.min(SVG_W - PAD_R - 4, bucket * BUCKET_PX));
+      return { item, x, stackIdx, rawX };
     });
+
+    const computedAxisY = Math.max(96, 26 + maxStack * DOT_GAP);
+    const computedSvgH = computedAxisY + 30;
+    const positioned = placed.map((p) => ({
+      item: p.item,
+      x: p.x,
+      rawX: p.rawX,
+      y: computedAxisY - 12 - p.stackIdx * DOT_GAP,
+    }));
+
+    return { dots: positioned, axisY: computedAxisY, svgH: computedSvgH };
   }, [matchingQuantified]);
 
   const activeSlug = hoveredSlug ?? selectedSlug ?? matchingQuantified[0]?.slug ?? null;
@@ -89,7 +99,7 @@ export function LogScaleChart({
       </div>
 
       <svg
-        viewBox={`0 0 ${SVG_W} ${SVG_H}`}
+        viewBox={`0 0 ${SVG_W} ${svgH}`}
         className="scale-svg"
         role="img"
         aria-label="Distribuição logarítmica de economia tributária anual em reais"
@@ -101,23 +111,23 @@ export function LogScaleChart({
             <g key={tick.value}>
               <line
                 x1={x}
-                y1={14}
+                y1={12}
                 x2={x}
-                y2={AXIS_Y}
+                y2={axisY}
                 stroke="#D3D7DC"
                 strokeWidth="1"
               />
               <line
                 x1={x}
-                y1={AXIS_Y}
+                y1={axisY}
                 x2={x}
-                y2={AXIS_Y + 6}
+                y2={axisY + 6}
                 stroke="#000000"
                 strokeWidth="1"
               />
               <text
                 x={x}
-                y={AXIS_Y + 22}
+                y={axisY + 22}
                 textAnchor={
                   tick.value === 500
                     ? "start"
@@ -139,9 +149,9 @@ export function LogScaleChart({
         {/* Main horizontal axis */}
         <line
           x1={PAD_L}
-          y1={AXIS_Y}
+          y1={axisY}
           x2={SVG_W - PAD_R}
-          y2={AXIS_Y}
+          y2={axisY}
           stroke="#000000"
           strokeWidth="1.5"
         />
@@ -151,13 +161,13 @@ export function LogScaleChart({
           <g>
             <line
               x1={activeDot.x}
-              y1={8}
+              y1={6}
               x2={activeDot.x}
-              y2={AXIS_Y}
+              y2={axisY}
               stroke="#FF4A00"
               strokeWidth="2"
             />
-            <circle cx={activeDot.x} cy={AXIS_Y} r="4" fill="#FF4A00" />
+            <circle cx={activeDot.x} cy={axisY} r="4" fill="#FF4A00" />
           </g>
         ) : null}
 

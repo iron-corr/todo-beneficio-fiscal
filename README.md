@@ -43,8 +43,11 @@ Os dados ficam organizados de forma modular em `src/data/`:
 - `src/data/breaks-invest-imoveis.ts` — Investimentos, Bolsa, Imóveis, Aluguéis e Sucessão
 - `src/data/breaks-pj-agro.ts` — MEI, Simples Nacional, Presumido, Lucro Real, Agro e Exterior
 - `src/data/breaks-extra.ts` — Benefícios adicionais
+- `src/data/breaks-loopholes-pf.ts` — Elisão fiscal PF, Stock Options (STJ), RRA, IRPFM, Saúde oculta e Nanoempreendedor
+- `src/data/breaks-loopholes-invest.ts` — Tax-gain harvesting, LCD/LIG/FIP-IE, ETFs 15% e UCITS, Permuta e ITBI Tema 1348 STF
+- `src/data/breaks-loopholes-pj.ts` — RET 4%/1%, ISS Fixo (STJ), Simples R$ 9,6M, SV 31, Salão-Parceiro, Acredita Exportação, REIDI, Drawback e PGFN
 - `src/data/states.ts` — Todos os 26 estados + DF
-- `src/data/taxonomy.ts` — Temas, perfis, prazos, 16 mitos fiscais e FAQ
+- `src/data/taxonomy.ts` — Temas, perfis, prazos, 22 mitos fiscais e FAQ
 
 Basta adicionar um novo objeto seguindo a interface `TaxBreak` em `src/data/types.ts` e rodar `npm run build` — a ficha técnica, a escala, as páginas de tema/perfil/prazo e os arquivos `.json`/`.md` são atualizados automaticamente.
 

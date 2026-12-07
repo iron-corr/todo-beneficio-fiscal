@@ -783,10 +783,17 @@ export const BREAKS_INVEST_IMOVEIS: TaxBreak[] = [
     status: "open",
     for: ["familia", "alta-renda", "imovel", "aposentado"],
     who: "Pais e avós que desejam antecipar patrimônio aos herdeiros reduzindo o ITCMD progressivo (obrigatório após a EC 132/2023) e o custo de inventário.",
-    law: "EC nº 132/2023 (ITCMD progressivo); Legislações Estaduais de ITCMD",
+    law: "EC nº 132/2023; LC nº 227/2026 (ITCMD progressivo e valor de mercado); Legislações Estaduais",
     law_url: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
     source: "https://www.gov.br/receitafederal/pt-br",
-    source_label: "SEFAZ Estadual / EC 132/2023",
+    source_label: "SEFAZ Estadual / LC 227/2026",
+    new_in_2025_law: true,
+    in_2027: {
+      line: "A LC nº 227/2026 consolidou as normas gerais do ITCMD progressivo (até 8%) e a apuração de quotas de holdings fechadas a valor de mercado dos ativos + goodwill, pressionando estados a atualizarem suas tabelas.",
+      amount: "Progressividade + valor de mercado (LC 227/2026)",
+      cite: "LC nº 227/2026",
+      source: "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm",
+    },
     steps: [
       {
         step: "Consultar a faixa isenta de doação no seu estado",

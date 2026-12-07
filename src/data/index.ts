@@ -1,5 +1,8 @@
 import { BREAKS_EXTRA } from "./breaks-extra";
 import { BREAKS_INVEST_IMOVEIS } from "./breaks-invest-imoveis";
+import { BREAKS_LOOPHOLES_INVEST } from "./breaks-loopholes-invest";
+import { BREAKS_LOOPHOLES_PF } from "./breaks-loopholes-pf";
+import { BREAKS_LOOPHOLES_PJ } from "./breaks-loopholes-pj";
 import { BREAKS_PF } from "./breaks-pf";
 import { BREAKS_PJ_AGRO } from "./breaks-pj-agro";
 import { STATES, getStateByUf } from "./states";
@@ -20,6 +23,9 @@ export const ALL_BREAKS: TaxBreak[] = [
   ...BREAKS_INVEST_IMOVEIS,
   ...BREAKS_PJ_AGRO,
   ...BREAKS_EXTRA,
+  ...BREAKS_LOOPHOLES_PF,
+  ...BREAKS_LOOPHOLES_INVEST,
+  ...BREAKS_LOOPHOLES_PJ,
 ];
 
 export const OPEN_BREAKS: TaxBreak[] = ALL_BREAKS.filter(

@@ -77,9 +77,19 @@ export default function MethodologyPage() {
               pela LC nº 238/2026 para R$ 110.000 (2027) e R$ 140.000 (2028).
             </li>
             <li>
-              <strong>Reforma Tributária (EC 132/2023 e LC 214/2025):</strong> ano-teste
-              em 2026, Cashback CadÚnico, Cesta Básica Nacional alíquota zero e reduções
-              de 60% e 30%.
+              <strong>Reforma Tributária (EC 132/2023, LC 214/2025 e LC 227/2026):</strong>{" "}
+              ano-teste em 2026, Cashback CadÚnico, Cesta Básica Nacional alíquota zero,
+              Nanoempreendedor (R$ 40,5k), Produtor Rural até R$ 3,6M, Locação de Imóveis
+              (3 imóveis/R$ 240k + redução 70% + redutor R$ 600), reduções de 60%/30% e
+              regras nacionais do ITCMD (LC 227/2026).
+            </li>
+            <li>
+              <strong>Acredita Exportação (LC 216/2025) e Teses Pacificadas STF/STJ:</strong>{" "}
+              Reintegra 3% para MEI/ME/EPP até 31/12/2026; STF Temas 1348 (ITBI holding
+              imobiliária), 1214 (VGBL/PGBL sem ITCMD), 1174 (aposentado no exterior), 962
+              (Selic sem IRPJ/CSLL), 808 (juros de mora sem IRPF) e 72 (salário-maternidade
+              sem INSS patronal); STJ Temas 1226 e 1379 (Stock Options mercantis), 1323
+              (ISS Fixo em Ltda.) e 738 (15 dias auxílio-doença).
             </li>
           </ul>
 

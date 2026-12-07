@@ -326,10 +326,10 @@ export const TAX_MYTHS: TaxMyth[] = [
   },
   {
     id: "holding-zera-itcmd",
-    claim: "“Abrir holding familiar elimina o ITCMD e o ITBI automaticamente”",
+    claim: "“Abrir holding familiar elimina o ITCMD automaticamente na doação de quotas”",
     reality:
-      "O STF (Tema 796) decidiu que a imunidade de ITBI na integralização de imóveis limita-se ao valor do capital social subscrito — o excedente paga ITBI. Além disso, a doação de quotas da holding sofre ITCMD (agora obrigatoriamente progressivo pela EC 132/2023) sobre o valor real/de mercado.",
-    sourceLabel: "STF — Tema 796 de Repercussão Geral",
+      "Embora o STF tenha garantido em out/2026 (Tema 1348) a imunidade de ITBI na integralização de imóveis ao capital social mesmo em holdings imobiliárias (desde que sem ágio em reserva — Tema 796), a LC nº 227/2026 definiu que a doação de quotas de holdings fechadas sofre ITCMD progressivo (até 8%) sobre o valor de mercado dos imóveis + goodwill, não mais pelo valor histórico contábil.",
+    sourceLabel: "STF Temas 796 e 1348 · LC nº 227/2026",
     sourceUrl: "https://portal.stf.jus.br/",
   },
   {
@@ -387,6 +387,54 @@ export const TAX_MYTHS: TaxMyth[] = [
       "O desconto simplificado de 20% (teto de R$ 17.640 em 2026) substitui todas as deduções legais (saúde, educação, dependentes, previdência oficial e PGBL). Na hora de declarar, o programa da Receita mostra qual dos dois modelos gera menos imposto.",
     sourceLabel: "Lei nº 9.250/1995, art. 10",
     sourceUrl: "https://www.planalto.gov.br/ccivil_03/leis/l9250.htm",
+  },
+  {
+    id: "tust-tusd-icms",
+    claim: "“Posso excluir a TUST e a TUSD da conta de luz para recuperar ICMS”",
+    reality:
+      "Essa tese perdeu no STJ: no Tema 986, o Superior Tribunal de Justiça decidiu definitivamente que as tarifas de transmissão e distribuição (TUST e TUSD) integram a base de cálculo do ICMS sobre energia elétrica.",
+    sourceLabel: "STJ — Tema 986",
+    sourceUrl: "https://www.stj.jus.br/",
+  },
+  {
+    id: "iss-materiais-construcao-terceiros",
+    claim: "“Construtoras podem abater qualquer material comprado de terceiros da base do ISS”",
+    reality:
+      "O STJ reviu o entendimento antigo: hoje, só é possível excluir da base do ISS na construção civil (LC 116/2003) os materiais produzidos pelo próprio prestador fora do local da obra (sujeitos ao ICMS). Materiais comprados de fornecedores terceiros compõem a base do ISS.",
+    sourceLabel: "STJ — Jurisprudência LC 116/2003",
+    sourceUrl: "https://www.stj.jus.br/",
+  },
+  {
+    id: "motorista-app-ipi-taxista",
+    claim: "“Motoristas de aplicativo (Uber/99) têm isenção de IPI igual a taxistas”",
+    reality:
+      "A Lei nº 8.989/1995 concede isenção de IPI apenas a taxistas com autorização/permissão municipal e PcD — motoristas de aplicativo não estão incluídos. A boa notícia para apps é a Reforma Tributária (LC 214/2025): entra apenas 25% da receita bruta no teto do Nanoempreendedor (R$ 40.500/ano).",
+    sourceLabel: "Lei nº 8.989/1995 e LC nº 214/2025",
+    sourceUrl: "https://www.planalto.gov.br/ccivil_03/leis/l8989.htm",
+  },
+  {
+    id: "morar-fora-sem-dsdp",
+    claim: "“Se eu mudar para outro país, paro automaticamente de dever imposto ao Brasil”",
+    reality:
+      "Sem entregar a Comunicação e a Declaração de Saída Definitiva (DSDP), você continua sendo residente fiscal brasileiro nos primeiros 12 meses (sujeito a tributação sobre toda sua renda global) e pode sofrer bitributação e malha fina.",
+    sourceLabel: "Receita Federal — IN SRF nº 208/2002",
+    sourceUrl: "https://www.gov.br/receitafederal/pt-br/assuntos/meu-imposto-de-renda/declaracao/saida-definitiva",
+  },
+  {
+    id: "stock-options-275-no-exercicio",
+    claim: "“Stock Options sempre pagam 27,5% de IR na fonte e INSS no exercício”",
+    reality:
+      "O STJ derrubou essa cobrança da Receita Federal nos Temas 1226 (IRPF) e 1379 (INSS): planos legítimos com pagamento oneroso pelo beneficiário e risco de mercado têm natureza mercantil e pagam apenas 15% de ganho de capital na revenda das ações.",
+    sourceLabel: "STJ — Temas 1226 e 1379",
+    sourceUrl: "https://www.stj.jus.br/",
+  },
+  {
+    id: "terco-ferias-isento-inss-patronal",
+    claim: "“Empresas não pagam INSS patronal sobre o terço constitucional de férias”",
+    reality:
+      "No Tema 985, o STF decidiu que INCIDE INSS patronal sobre o 1/3 constitucional de férias gozadas (modulando efeitos para frente). O que realmente é isento de INSS patronal são o salário-maternidade (Tema 72 STF) e os 15 primeiros dias de auxílio-doença (Tema 738 STJ).",
+    sourceLabel: "STF — Tema 985 e Tema 72",
+    sourceUrl: "https://portal.stf.jus.br/",
   },
 ];
 

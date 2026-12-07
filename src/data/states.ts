@@ -55,11 +55,15 @@ const STATE_SEEDS: StateSeed[] = [
     ],
     federalNotes: {
       "doacao-em-vida-itcmd":
-        "Em São Paulo, cada doador tem isenção anual de ITCMD de até 2.500 UFESPs (~R$ 92 mil) por donatário — ideal para doações anuais fracionadas.",
+        "Em São Paulo, cada doador tem isenção anual de ITCMD de até 2.500 UFESPs (~R$ 92 mil) por donatário — ideal para doações anuais fracionadas antes da adequação estadual à LC 227/2026.",
       "veiculo-pcd-ipi-iof":
         "Em SP, o ICMS e o IPVA PcD cobrem isenção total até R$ 70 mil e parcial até R$ 120 mil (abaixo do teto federal de R$ 200 mil do IPI).",
       "itcmd-previdencia-privada":
         "O STF (Tema 1214) afastou definitivamente a tentativa de cobrança de ITCMD sobre VGBL/PGBL em São Paulo.",
+      "sociedade-uniprofissional-iss-fixo":
+        "Na cidade de São Paulo, a Prefeitura exige a entrega anual da D-SUP — e com o Tema 1323 do STJ, sociedades uniprofissionais Ltda. têm respaldo contra desenquadramentos automáticos.",
+      "itbi-imunidade-holding-tema-1348":
+        "Em São Paulo (ITBI de 3%), o Tema 1348 do STF (out/2026) reforça a imunidade de ITBI na integralização ao capital social mesmo para holdings imobiliárias (com o TJSP barrando cobrança sobre diferença de valor venal quando 100% vai para o capital).",
     },
   },
   {
@@ -103,6 +107,10 @@ const STATE_SEEDS: StateSeed[] = [
         "O RJ já aplica tabela progressiva de ITCMD de 4% a 8% — antecipar doações em faixas menores evita saltar para 8% no inventário.",
       "veiculo-pcd-ipi-iof":
         "No RJ, o IPVA PcD garante isenção mediante requerimento na SEFAZ-RJ e laudo Detran/SUS.",
+      "sociedade-uniprofissional-iss-fixo":
+        "No município do Rio de Janeiro, o ISS Fixo para Sociedades Uniprofissionais reduz drasticamente a carga frente aos 5% sobre faturamento — cheque os requisitos municipais e o Tema 1323 do STJ.",
+      "itbi-imunidade-holding-tema-1348":
+        "No município do Rio (ITBI de 3%), a imunidade do Tema 1348 do STF (out/2026) protege a integralização de imóveis ao capital social de holdings imobiliárias.",
     },
   },
   {
