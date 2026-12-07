@@ -1,0 +1,25 @@
+{
+  "name": "todo-beneficio-fiscal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Todos os benefícios fiscais, isenções e deduções do Brasil em um catálogo aberto, interativo e pronto para agentes de IA.",
+  "scripts": {
+    "predev": "tsx scripts/generate-exports.ts",
+    "dev": "next dev",
+    "prebuild": "tsx scripts/generate-exports.ts",
+    "build": "next build",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  }
+}
